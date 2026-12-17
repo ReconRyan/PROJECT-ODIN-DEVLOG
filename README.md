@@ -1,2 +1,33 @@
-# PROJECT-ODIN-DEVLOG
-Development journal for a locally hosted AI and cybersecurity intelligence platform.
+# PROJECT ODIN | Development Journal
+
+**Operational Defense and Intelligence Network**
+
+*Observe. Analyze. Adapt. Defend.*
+
+ODIN is my personal hands-on cybersecurity and AI learning project: a locally hosted intelligence assistant built on a Raspberry Pi 4 using Python, Linux and a local language model. My goal is to develop practical skills in system administration, security monitoring, networking and AI-assisted analysis while retaining human oversight.
+
+## Development operations
+
+| Operation | Focus | Status |
+|---|---|---|
+| [Asgard](01-ASGARD/README.md) | Infrastructure and hardening | Complete |
+| [Raven Oracle](02-RAVEN-ORACLE/README.md) | Local AI, memory and authorization | Complete |
+| [Heimdall](03-HEIMDALL/README.md) | System and network intelligence | In progress |
+
+## Explore the project
+
+- [Skills and technologies](SKILLS.md)
+- [Architecture diagram](Diagrams/README.md)
+- [Development roadmap](ROADMAP.md)
+
+## Current capabilities
+
+Local AI conversation, persistent memory, controlled tool dispatch, audit logging, hardware telemetry, deterministic health assessment and AI briefings. A local network collector has been tested; its console integration is still in development.
+
+## Security and scope
+
+This is a learning prototype, not a production SOC or autonomous defense system. Hardware health does not establish cybersecurity status. This public journal intentionally excludes private source code, credentials, network identifiers and operational logs.
+
+## Development approach
+
+Build incrementally, test expected and failure behavior, document lessons learned, and preserve human control.
