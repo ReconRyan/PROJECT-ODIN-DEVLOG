@@ -6,6 +6,12 @@
 
 ODIN is my personal hands-on cybersecurity and AI learning project: a locally hosted intelligence assistant built on a Raspberry Pi 4 using Python, Linux and a local language model. My goal is to develop practical skills in system administration, security monitoring, networking and AI-assisted analysis while retaining human oversight.
 
+## Hardware setup
+
+![ODIN network cabinet](images/odin-hardware.jpeg)
+
+*ODIN hardware setup, shown in an enhanced image.*
+
 ## Development operations
 
 | Operation | Focus | Status |
@@ -18,6 +24,7 @@ ODIN is my personal hands-on cybersecurity and AI learning project: a locally ho
 
 - [Skills and technologies](SKILLS.md)
 - [Architecture diagram](Diagrams/README.md)
+- [Project visual overview](images/README.md)
 - [Development roadmap](ROADMAP.md)
 
 ## Current capabilities
