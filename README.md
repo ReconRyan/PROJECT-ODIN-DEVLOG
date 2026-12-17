@@ -29,7 +29,7 @@ ODIN is my personal hands-on cybersecurity and AI learning project: a locally ho
 
 ## Current capabilities
 
-Local AI conversation, persistent memory, controlled tool dispatch, audit logging, hardware telemetry, deterministic health assessment and AI briefings. A local network collector has been tested; its console integration is still in development.
+Local AI conversation, persistent memory, controlled tool dispatch, audit logging, hardware telemetry, deterministic health assessment and AI briefings. The `/network` command asks for operator approval before reporting local interface status, visible sockets, TCP listener counts and cumulative traffic.
 
 ## Security and scope
 
