@@ -14,7 +14,26 @@ I tested both permission decisions through the dispatcher. When I declined, the 
 
 Socket visibility can be incomplete. A single snapshot cannot establish a traffic rate or rule out a security issue.
 
-Next I plan to build `/netassess` to explain what the counters show and flag missing data.
+### Testing independent permissions
+
+I added `/netassess` to compare visible TCP listeners with a baseline. Network collection and AI process inspection each require a separate decision through the same dispatcher.
+
+| Test | Network collection | Process inspection | Audit events |
+| --- | --- | --- | --- |
+| Partial approval | Completed | Denied, no execution recorded | 6 |
+| Full approval | Completed | Completed | 8 |
+
+I checked all 14 events against the console output. Declining process inspection still produced a network report. Each approved tool recorded its request, approval, execution start and success.
+
+### Investigating a changing listener
+
+An extra loopback listener disappeared when the model unloaded. I loaded the model again and observed a new listener on a different port. A manual check linked that socket to a model runner whose parent was Ollama.
+
+ODIN can compare the process owner, executable path and parent with expected values. Under its usual permissions it could not link the socket to a process. I kept the warning in place. Seeing a legitimate runner alongside an unexpected listener is insufficient to establish ownership.
+
+### Correcting a misleading briefing
+
+The model claimed listeners were absent even though the collector had observed them. Python now writes the network findings. The model can select one of two predefined caveats. If the response is invalid or unavailable, Python supplies a fallback. The displayed caveat alone does not reveal which path ran.
 
 ## Lessons learned
 
