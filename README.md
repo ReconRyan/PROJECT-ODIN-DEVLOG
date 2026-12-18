@@ -29,7 +29,7 @@ ODIN is my personal hands-on cybersecurity and AI learning project: a locally ho
 
 ## Current capabilities
 
-Local AI conversation, persistent memory, controlled tool dispatch, audit logging, hardware telemetry, deterministic health assessment and AI briefings. The `/network` command asks for operator approval before reporting local interface status, visible sockets, TCP listener counts and cumulative traffic.
+Local AI conversation, persistent memory, controlled tool dispatch, audit logging, hardware telemetry, deterministic health assessment and AI briefings. The `/network` command asks for operator approval before reporting local interface status, visible sockets, TCP listener counts and cumulative traffic. The `/netassess` command compares visible TCP listeners with a baseline and asks separately before inspecting local AI processes. [See the authorization tests and listener investigation](03-HEIMDALL/README.md#testing-independent-permissions).
 
 ## Security and scope
 
