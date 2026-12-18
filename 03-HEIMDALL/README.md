@@ -46,6 +46,14 @@ I added a separate SQLite database on the Raspberry Pi for authorized network sn
 
 A later socket summary showed fewer sockets. The saved counts cannot tell me which connections accounted for the increase or whether one listener replaced another. I plan to capture socket states in future assessments to help investigate short spikes.
 
+### Managing alerts
+
+I linked each alert to the network assessment that triggered it. A unique assessment ID prevents duplicate alerts when I check the same history again. Separate assessments can still flag the same condition.
+
+I used `/alerts` to review a warning and `/ack` to mark it as acknowledged. When I cancelled `/resolve`, the alert stayed acknowledged. That mattered because the listener matched a pattern I had seen before, but I could not confirm which process owned that particular socket.
+
+I used a temporary database to test resolution and repeat attempts without closing the original alert. The `/alertstats` command summarizes the stored alerts by status and severity.
+
 ## Lessons learned
 
 The initial AI briefing invented thresholds and overstated security. Deterministic classification now separates hardware health from cybersecurity status. AI numerical fidelity still needs validation. Resolved a dispatcher syntax error caused by joined lines.
