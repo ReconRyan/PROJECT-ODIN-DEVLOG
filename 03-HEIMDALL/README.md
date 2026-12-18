@@ -35,6 +35,17 @@ ODIN can compare the process owner, executable path and parent with expected val
 
 The model claimed listeners were absent even though the collector had observed them. Python now writes the network findings. The model can select one of two predefined caveats. If the response is invalid or unavailable, Python supplies a fallback. The displayed caveat alone does not reveal which path ran.
 
+### Comparing saved assessments
+
+I added a separate SQLite database on the Raspberry Pi for authorized network snapshots. `/history` shows the ten most recent assessments. `/changes` compares the latest two across six fields: listener baseline, visibility, socket count, TCP listener count and the incoming and outgoing error counters.
+
+| Test | Result |
+| --- | --- |
+| Compare the first two snapshots | All six fields matched. |
+| Load the local model and repeat the assessment | The baseline changed from NORMAL to WARNING. The visible socket count rose by 21 and the TCP listener count rose by one. |
+
+A later socket summary showed fewer sockets. The saved counts cannot tell me which connections accounted for the increase or whether one listener replaced another. I plan to capture socket states in future assessments to help investigate short spikes.
+
 ## Lessons learned
 
 The initial AI briefing invented thresholds and overstated security. Deterministic classification now separates hardware health from cybersecurity status. AI numerical fidelity still needs validation. Resolved a dispatcher syntax error caused by joined lines.
