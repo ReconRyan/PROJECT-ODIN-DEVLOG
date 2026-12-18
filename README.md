@@ -23,7 +23,7 @@ ODIN is my personal hands-on cybersecurity and AI learning project: a locally ho
 ## Explore the project
 
 - [Skills and technologies](SKILLS.md)
-- [Architecture diagram](Diagrams/README.md)
+- [ODIN process tree and current architecture](Diagrams/README.md)
 - [Project visual overview](images/README.md)
 - [Development roadmap](ROADMAP.md)
 
