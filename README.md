@@ -31,6 +31,8 @@ ODIN is my personal hands-on cybersecurity and AI learning project: a locally ho
 
 Local AI conversation, persistent memory, controlled tool dispatch, audit logging, hardware telemetry, deterministic health assessment and AI briefings. The `/network` command asks for operator approval before reporting local interface status, visible sockets, TCP listener counts and cumulative traffic. The `/netassess` command compares visible TCP listeners with a baseline and asks separately before inspecting local AI processes. [See the authorization tests and listener investigation](03-HEIMDALL/README.md#testing-independent-permissions).
 
+On the Raspberry Pi, `/history` retrieves saved SQLite assessments and `/changes` compares the latest two. [See the change detection tests](03-HEIMDALL/README.md#comparing-saved-assessments).
+
 ## Security and scope
 
 This is a learning prototype, not a production SOC or autonomous defense system. Hardware health does not establish cybersecurity status. This public journal intentionally excludes private source code, credentials, network identifiers and operational logs.
