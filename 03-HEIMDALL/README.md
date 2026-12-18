@@ -48,6 +48,8 @@ A later socket summary showed fewer sockets. The saved counts cannot tell me whi
 
 ### Managing alerts
 
+[![Operation Heimdall, From Detection to Investigation. ODIN flagged a listener change from NORMAL to WARNING. I tested the baseline, logged process checks, added AI briefing safeguards and acknowledged the first alert.](../images/Project%20Odin%20Security%20Lab.png)](../images/Project%20Odin%20Security%20Lab.png)
+
 I linked each alert to the network assessment that triggered it. A unique assessment ID prevents duplicate alerts when I check the same history again. Separate assessments can still flag the same condition.
 
 I used `/alerts` to review a warning and `/ack` to mark it as acknowledged. When I cancelled `/resolve`, the alert stayed acknowledged. That mattered because the listener matched a pattern I had seen before, but I could not confirm which process owned that particular socket.
