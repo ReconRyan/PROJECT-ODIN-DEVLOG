@@ -33,6 +33,8 @@ Local AI conversation, persistent memory, controlled tool dispatch, audit loggin
 
 On the Raspberry Pi, `/history` retrieves saved SQLite assessments and `/changes` compares the latest two. [See the change detection tests](03-HEIMDALL/README.md#comparing-saved-assessments).
 
+The [alert workflow](03-HEIMDALL/README.md#managing-alerts) links warnings to saved assessments and tracks acknowledgment and resolution separately.
+
 ## Security and scope
 
 This is a learning prototype, not a production SOC or autonomous defense system. Hardware health does not establish cybersecurity status. This public journal intentionally excludes private source code, credentials, network identifiers and operational logs.
