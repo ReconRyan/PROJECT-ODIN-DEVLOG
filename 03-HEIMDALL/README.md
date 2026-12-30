@@ -114,3 +114,17 @@ I tested a proposed 90 day retention policy with five simulated records. Cleanup
 The timing of that failure matters. Once a commit succeeds, a later logging failure cannot undo it. I want to test that case separately before scheduling cleanup.
 
 **Current scope.** Hardware checks, history and health alerts run automatically on the Pi. Network assessments still require operator approval. Retention cleanup remains unscheduled.
+
+## First overnight review
+
+On December 30, 2026, I queried the previous 24 hours of hardware history. **All 231 saved assessments were classified as normal.** The health alert table was empty.
+
+| Measurement | Observed value |
+| --- | ---: |
+| CPU temperature range | 39.43 to 45.28 °C |
+| Average CPU temperature | 42.78 °C |
+| Peak CPU usage | 25.7% |
+| Peak memory usage | 5.0% |
+| Peak storage usage | 13.0% |
+
+The most useful question was what those 231 rows could tell me. The window included setup checks from before the reboot, so counting rows alone couldn't tell me whether the timer missed a run. To check continuity, I need to compare consecutive timestamps since boot and check how recently the last reading arrived.
