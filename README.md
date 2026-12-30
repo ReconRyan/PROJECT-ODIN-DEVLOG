@@ -1,3 +1,5 @@
+![Project ODIN development journal featuring a raven overlooking a network of watchtowers](images/odin-journal-cover.png)
+
 # PROJECT ODIN | Development Journal
 
 **Operational Defense and Intelligence Network**
