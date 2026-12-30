@@ -44,7 +44,7 @@ I added a separate SQLite database on the Raspberry Pi for authorized network sn
 | Compare the first two snapshots | All six fields matched. |
 | Load the local model and repeat the assessment | The baseline changed from NORMAL to WARNING. The visible socket count rose by 21 and the TCP listener count rose by one. |
 
-A later socket summary showed fewer sockets. The saved counts cannot tell me which connections accounted for the increase or whether one listener replaced another. I plan to capture socket states in future assessments to help investigate short spikes.
+A later socket summary showed fewer sockets. The saved counts cannot tell me which connections accounted for the increase or whether one listener replaced another. That gap led me to start saving socket states on December 29.
 
 ### Managing alerts
 
@@ -58,4 +58,31 @@ I used a temporary database to test resolution and repeat attempts without closi
 
 ## Lessons learned
 
-The initial AI briefing invented thresholds and overstated security. Deterministic classification now separates hardware health from cybersecurity status. AI numerical fidelity still needs validation. Resolved a dispatcher syntax error caused by joined lines.
+### December 29, 2026 | What broke and what I changed
+
+The hardest question I ran into was also the simplest. **When ODIN went from 9 visible sockets to 30, what actually changed?** I had saved the total, so I could prove there was a spike. By the time I checked again, it had passed. I couldn't go back and see how many connections were active or closing.
+
+I changed what ODIN saves on the Raspberry Pi. Each new assessment now includes counts by TCP state, with UDP sockets counted separately. I backed up the SQLite database and added a column for those counts. Older records stay readable. A blank field means I didn't collect that information. Recording a zero would have told a different story.
+
+### A working report hid a failed database write
+
+I saw ODIN print a complete briefing and almost missed the storage error above it. When I queried SQLite directly, the newest row still had an earlier timestamp. The report on screen was current, but the history was stale.
+
+I found a trailing comma after the last column in the SQL statement. Python had accepted the statement as a string. SQLite caught the error when it tried to run it. After removing the comma, I queried the database again and confirmed the new row contained the socket counts.
+
+I now check the timestamp and values in the saved record before I call a storage change successful.
+
+### Troubleshooting across the system
+
+| What I ran into | What I changed | What I learned |
+| --- | --- | --- |
+| My Mac couldn't resolve the Pi's hostname. | I connected the Pi over Ethernet, found its address in the router and configured an SSH shortcut using the saved host identity. | I can test name resolution separately from SSH authentication. The original WiFi issue remains unexplained. |
+| The authorization rules listed a tool, but ODIN still rejected it as unregistered. | I registered the tool in the dispatcher and tested both approval and denial. | I need to verify that a tool exists, that the operator can decline it and that the audit log reflects the decision. |
+| Python compiled successfully, but two commands failed when I ran them. | I traced one failure to a missing interface assignment and the other to a missing JSON import. | I now run the command that exercises each change after checking syntax. |
+| The AI reported that listeners were missing while the collector showed them present. | I moved the factual network summary into Python and limited the model to choosing a predefined caveat. | I can check a claim against the measurements before showing it to the operator. I still need to validate numerical accuracy in hardware briefings. |
+
+### What I verified
+
+I ran `/changes` against assessments 6 and 7. Both had one established TCP connection, four TCP listeners and six UDP sockets. The comparison correctly showed no change. Both assessments still carried a warning. **An unchanged warning can still need investigation.**
+
+My next test is to compare snapshots where the total stays the same but the mix of socket states changes. The new counts can help explain future spikes, although they can't reconstruct the original spike or identify the owner of a socket.
