@@ -35,6 +35,8 @@ ODIN is my personal hands-on cybersecurity and AI learning project: a locally ho
 
 ## Current capabilities
 
+[Unattended hardware monitoring](03-HEIMDALL/README.md#unattended-hardware-monitoring) runs every five minutes on the Raspberry Pi. I verified that checks resumed after a reboot and tested alert escalation and database rollback with simulated readings.
+
 Local AI conversation, persistent memory, controlled tool dispatch, audit logging, hardware telemetry, deterministic health assessment and AI briefings. The `/network` command asks for operator approval before reporting local interface status, visible sockets, TCP listener counts and cumulative traffic. The `/netassess` command compares visible TCP listeners with a baseline and asks separately before inspecting local AI processes. [See the authorization tests and listener investigation](03-HEIMDALL/README.md#testing-independent-permissions).
 
 On the Raspberry Pi, `/history` retrieves saved SQLite assessments and `/changes` compares the latest two. [See the change detection tests](03-HEIMDALL/README.md#comparing-saved-assessments).
