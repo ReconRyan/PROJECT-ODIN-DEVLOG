@@ -20,6 +20,10 @@ ODIN is my personal hands-on cybersecurity and AI learning project: a locally ho
 | [Raven Oracle](02-RAVEN-ORACLE/README.md) | Local AI, memory and authorization | Complete |
 | [Heimdall](03-HEIMDALL/README.md) | System and network intelligence | In progress |
 
+## Troubleshooting notes
+
+[What broke and what I changed during Operation Heimdall](03-HEIMDALL/README.md#lessons-learned) covers a missing database record, an AI briefing that contradicted the measurements and the socket spike that changed what I log.
+
 ## Explore the project
 
 - [Skills and technologies](SKILLS.md)
