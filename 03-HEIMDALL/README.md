@@ -86,3 +86,31 @@ I now check the timestamp and values in the saved record before I call a storage
 I ran `/changes` against assessments 6 and 7. Both had one established TCP connection, four TCP listeners and six UDP sockets. The comparison correctly showed no change. Both assessments still carried a warning. **An unchanged warning can still need investigation.**
 
 My next test is to compare snapshots where the total stays the same but the mix of socket states changes. The new counts can help explain future spikes, although they can't reconstruct the original spike or identify the owner of a socket.
+
+## Unattended hardware monitoring
+
+**December 29, 2026**
+
+I wanted to know whether ODIN would keep checking the Raspberry Pi after I closed my laptop or restarted the Pi. The most confusing result was seeing `inactive (dead)` beside a service that had just finished successfully.
+
+### How I verified the timer
+
+I configured a systemd timer to start a short health check every five minutes. The service runs once and exits. The timer waits for the next run. I learned to check both units and use the journal to confirm what actually ran.
+
+I matched the first timer trigger to a saved SQLite assessment, then checked the journal after disconnecting SSH. Finally, I rebooted the Pi and left the service alone. The journal for that boot showed two successful runs **5 minutes and 10 seconds apart**. I saved both unit files in version control so I can rebuild the setup.
+
+### What I let the scheduler do
+
+I gave the scheduler its own audit label and allowed only hardware health checks. I tested the boundaries too. ODIN denied automated network and process checks and rejected an unregistered tool. The scheduled check uses the same thresholds as the interactive assessment without loading the AI model.
+
+### One overheating incident, three observations
+
+I used a temporary database to simulate two temperature warnings followed by a critical reading. Then I replayed the critical reading with the same timestamp. ODIN kept one open critical alert with three occurrences. That taught me to test two different cases separately. A new observation should count, while a retry of the same observation should leave the count alone.
+
+### What happens if cleanup fails?
+
+I tested a proposed 90 day retention policy with five simulated records. Cleanup removed two expired records and kept three. I reset the test and deliberately made audit logging fail just before the database commit. SQLite rolled back the deletion and all five records remained.
+
+The timing of that failure matters. Once a commit succeeds, a later logging failure cannot undo it. I want to test that case separately before scheduling cleanup.
+
+**Current scope.** Hardware checks, history and health alerts run automatically on the Pi. Network assessments still require operator approval. Retention cleanup remains unscheduled.
